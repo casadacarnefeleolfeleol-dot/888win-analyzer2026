@@ -14,8 +14,8 @@ jobs:
       - name: Extrair projeto
         run: |
           unzip -o 888WIN_ANALYZER_ANDROID_CORRIGIDO.zip -d source
-          cp -R source/888WIN_ANALYZER_ANDROID_CORRIGIDO/. .
-
+          
+cp -R source/. .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
