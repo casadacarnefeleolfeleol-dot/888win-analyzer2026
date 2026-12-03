@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -14,8 +15,10 @@ jobs:
       - name: Extrair projeto
         run: |
           unzip -o 888WIN_ANALYZER_ANDROID_CORRIGIDO.zip -d source
-          
-cp -R source/. .
+          cp -R source/. .
+          test -f settings.gradle
+          test -f app/build.gradle
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -34,3 +37,4 @@ cp -R source/. .
         with:
           name: 888win-analyzer-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+          
