@@ -12,27 +12,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar repositorio
+      - name: Baixar projeto
         uses: actions/checkout@v4
 
-      - name: Extrair projeto Android
-        run: |
-          mkdir -p source
-          unzip -o 888WIN_ANALYZER_ANDROID_CORRIGIDO_JVM17.zip -d source
-          cp -R source/. .
-
-      - name: Configurar Java 17
+      - name: Preparar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Aceitar licencas Android
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Aceitar licencas
         run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Corrigir configuracao Java e Kotlin
+      - name: Extrair projeto
+        run: |
+          unzip -o 888WIN_ANALYZER_ANDROID_CORRIGIDO_JVM17.zip -d source
+          cp -R source/. .
+
+      - name: Corrigir Java e Kotlin
         run: |
           cat > app/build.gradle <<'EOF'
           plugins {
@@ -64,10 +66,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Gerar APK
+      - name: Compilar APK
         run: gradle assembleDebug
 
-      - name: Disponibilizar APK
+      - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
           name: 888WIN-ANALYZER-APK
